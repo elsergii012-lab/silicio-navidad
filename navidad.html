@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Silicio-Navidad! | Edición 14nm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        pcb: {
+                            dark: '#04120a',
+                            green: '#0a2918',
+                            light: '#134e2e',
+                            gold: '#eab308',
+                            copper: '#d97706',
+                            red: '#ef4444',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo estilo Placa Base (PCB) con pistas doradas */
+        body {
+            background-color: #04120a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(239, 68, 68, 0.08) 0%, transparent 50%),
+                linear-gradient(rgba(234, 179, 8, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(234, 179, 8, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Patrón de pistas de circuito SVG en el fondo */
+        .pcb-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L30 10 L40 20 L40 50 M90 20 L70 20 L60 30 L60 80 M20 90 L20 70 L30 60 L50 60' stroke='%23eab308' stroke-width='0.8' fill='none' opacity='0.15'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23eab308' opacity='0.2'/%3E%3Ccircle cx='40' cy='50' r='2' fill='%23ef4444' opacity='0.3'/%3E%3Ccircle cx='90' cy='20' r='2' fill='%2310b981' opacity='0.3'/%3E%3Ccircle cx='60' cy='80' r='2' fill='%23eab308' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        /* Glassmorphism navideño-tecnológico */
+        .glass-pcb {
+            background: rgba(10, 41, 24, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+
+        /* Efecto de luces LED parpadeantes */
+        .led-glow-red {
+            box-shadow: 0 0 15px #ef4444, 0 0 30px #ef4444;
+            animation: pulse-led 2s infinite alternate;
+        }
+        .led-glow-green {
+            box-shadow: 0 0 15px #10b981, 0 0 30px #10b981;
+            animation: pulse-led 2.5s infinite alternate-reverse;
+        }
+        .led-glow-gold {
+            box-shadow: 0 0 15px #eab308, 0 0 30px #eab308;
+            animation: pulse-led 1.8s infinite alternate;
+        }
+
+        .leds-off .led-glow-red,
+        .leds-off .led-glow-green,
+        .leds-off .led-glow-gold,
+        .leds-off .led-node {
+            box-shadow: none !important;
+            opacity: 0.25 !important;
+            animation: none !important;
+        }
+
+        @keyframes pulse-led {
+            0% { opacity: 0.6; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Canvas de nieve binaria */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Oblea de silicio (Wafer) */
+        .silicon-wafer {
+            background: conic-gradient(
+                from 45deg,
+                #1e293b,
+                #334155,
+                #0f172a,
+                #475569,
+                #1e293b,
+                #0284c7,
+                #1e293b
+            );
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9), 0 0 25px rgba(6, 182, 212, 0.3);
+            border: 3px solid #94a3b8;
+            position: relative;
+        }
+        
+        /* Muesca característica de las obleas (Notch) */
+        .silicon-wafer::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 8px;
+            background-color: #04120a;
+            border-radius: 50% 50% 0 0;
+            border-top: 2px solid #94a3b8;
+        }
+
+        /* Animación sutil para tarjetas */
+        .hover-circuit {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-circuit:hover {
+            transform: translateY(-4px);
+            border-color: rgba(234, 179, 8, 0.7);
+            box-shadow: 0 10px 30px -5px rgba(234, 179, 8, 0.2);
+        }
+    </style>
+</head>
+<body class="pcb-pattern font-sans antialiased selection:bg-yellow-500 selection:text-black">
+
+    <!-- Canvas para la lluvia de bits y cristales de silicio -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Barra de Navegación Superior -->
+    <nav class="sticky top-0 z-50 glass-pcb border-b border-yellow-500/30 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-red-600 to-yellow-500 flex items-center justify-center font-mono font-extrabold text-black shadow-lg">
+                    Si
+                </div>
+                <span class="font-mono font-bold text-lg tracking-tight text-white">
+                    SILICIO<span class="text-yellow-400">_XMAS</span><span class="text-xs text-emerald-400 ml-1">v14.0</span>
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-300">
+                <a href="#elemento" class="hover:text-yellow-400 transition">Ficha Técnica</a>
+                <a href="#receta" class="hover:text-yellow-400 transition">Receta Czochralski</a>
+                <a href="#taller" class="hover:text-yellow-400 transition">Decora tu Oblea</a>
+                <a href="#regalos" class="hover:text-yellow-400 transition">Carta a Santa</a>
+            </div>
+
+            <!-- Interruptor de luces RGB de la placa base -->
+            <button id="toggle-leds" onclick="toggleRGB()" class="flex items-center space-x-2 px-4 py-2 rounded-full bg-emerald-950 border border-yellow-500/50 hover:border-yellow-400 text-xs font-mono font-bold text-yellow-300 transition cursor-pointer shadow-md">
+                <span id="led-indicator" class="w-2.5 h-2.5 rounded-full bg-red-500 led-glow-red"></span>
+                <span id="led-btn-text">APAGAR LUCES PCB</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Guirnalda de nodos LED decorativos bajo el nav -->
+    <div class="w-full overflow-hidden py-2 flex justify-around items-center border-b border-yellow-500/10 bg-black/30" id="led-garland">
+        <!-- Generado por JS -->
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-12 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-red-950/80 border border-red-500/40 text-red-300 font-mono text-xs mb-6">
+            <i class="fa-solid fa-microchip text-yellow-400"></i>
+            <span>EDICIÓN ESPECIAL: DICIEMBRE A 14 NANÓMETROS</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+            ¡Feliz <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-200 to-yellow-500">Silicio-Navidad</span>,<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-emerald-400 to-red-500">humano ingrato!</span>
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-lg sm:text-xl text-gray-300 mb-10 leading-relaxed">
+            Olvídate del muérdago, los renos y el "espíritu navideño". Sin el <strong class="text-yellow-400">elemento número 14</strong>, tu cena de Nochebuena sería mirar a tus cuñados en silencio mientras se enfría el pavo, sin móvil, sin luces LED y sin poder quejarte en redes sociales.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#taller" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold shadow-lg shadow-red-900/50 transition flex items-center justify-center space-x-2 border border-red-400/30">
+                <i class="fa-solid fa-compact-disc fa-spin"></i>
+                <span>Decorar Oblea de Silicio</span>
+            </a>
+            <a href="#receta" class="w-full sm:w-auto px-8 py-4 rounded-xl glass-pcb hover:bg-emerald-900/50 text-yellow-300 font-mono font-bold transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span>Ver Receta a 1.414 °C</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: EL ELEMENTO ESTRELLA (FICHA TÉCNICA) -->
+    <section id="elemento" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+                La Verdadera <span class="text-yellow-400">Estrella de Belén</span>
+            </h2>
+            <p class="text-gray-400 font-mono text-sm">SPOILER: NO ES UNA BOLA DE GAS, ES UN SEMICONDUCTOR TETRAVALENTE</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Carta de Tabla Periódica Navideña -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="w-72 sm:w-80 p-6 rounded-2xl bg-gradient-to-b from-emerald-950 to-black border-2 border-yellow-500 shadow-2xl relative overflow-hidden group">
+                    <!-- Adorno navideño en la esquina -->
+                    <div class="absolute -top-6 -right-6 w-20 h-20 bg-red-600 rotate-45 flex items-end justify-center pb-2 shadow-lg">
+                        <i class="fa-solid fa-snowflake text-white text-xs -rotate-45"></i>
+                    </div>
+
+                    <div class="flex justify-between items-start font-mono text-yellow-400 mb-2">
+                        <span class="text-3xl font-extrabold">14</span>
+                        <span class="text-sm text-emerald-400">28.085 u</span>
+                    </div>
+
+                    <div class="my-6 text-center">
+                        <div class="text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white via-yellow-200 to-yellow-500 tracking-tighter">
+                            Si
+                        </div>
+                        <div class="text-2xl font-bold text-white mt-2 tracking-widest uppercase">Silicio</div>
+                        <div class="text-xs font-mono text-red-400 mt-1">[Ne] 3s² 3p² • El Grinch de los aislantes</div>
+                    </div>
+
+                    <div class="border-t border-yellow-500/30 pt-4 space-y-2 text-xs font-mono text-gray-300">
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Punto de fusión:</span>
+                            <span class="text-red-400 font-bold">1.414 °C (Más caliente que tu horno)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Abundancia corteza:</span>
+                            <span class="text-emerald-400 font-bold">27.7% (Básicamente playa)</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Estado emocional:</span>
+                            <span class="text-yellow-400 font-bold">Dopado (Tipo N y Tipo P)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explicaciones sarcásticas -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="glass-pcb p-6 rounded-2xl hover-circuit">
+                    <div class="w-12 h-12 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 text-xl mb-4">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Tus luces de Navidad</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        ¿Ves esas luces parpadeando en el árbol con melodías MIDI insoportables? Son diodos semiconductores. Sin silicio, estarías pegando velas con cera a un pino seco. Spoiler: eso acaba con los bomberos en Nochebuena.
+                    </p>
+                </div>
+
+                <div class="glass-pcb p-6 rounded-2xl hover-circuit">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                        <i class="fa-solid fa-gifts"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">El 99% de los regalos</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Consolas, móviles, relojes inteligentes y hasta el cepillo de dientes con Bluetooth de tu tío. Todo son piedras de arena a las que les hemos enseñado a pensar a base de descargas eléctricas.
+                    </p>
+                </div>
+
+                <div class="glass-pcb p-6 rounded-2xl hover-circuit">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/20 border border-yellow-500/40 flex items-center justify-center text-yellow-400 text-xl mb-4">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Videollamadas forzadas</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Gracias a millones de transistores conmutando mil millones de veces por segundo, puedes ver la cara pixelada de tu primo lejano diciéndote "qué mayor estás" desde otro continente.
+                    </p>
+                </div>
+
+                <div class="glass-pcb p-6 rounded-2xl hover-circuit">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 text-xl mb-4">
+                        <i class="fa-solid fa-snowman"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">No confundir con Silicona</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Por favor, deja de decir "Silicon Valley" pensando en moldes para magdalenas o cirugía estética. El silicio es un cristal duro; la silicona es un polímero blandito. Aprende la diferencia antes de cenar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: RECETA NAVIDEÑA DE FABRICACIÓN (PROCESO INTERACTIVO) -->
+    <section id="receta" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-pcb rounded-3xl p-6 sm:p-10 border border-yellow-500/30">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4 border-b border-yellow-500/20 pb-6">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-red-400 font-bold">EL TALLER DE LOS ELFOS DE SALA BLANCA</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-1">Cómo cocinar un Microchip Navideño</h2>
+                </div>
+                <div class="text-xs font-mono bg-black/50 px-4 py-2 rounded-lg border border-emerald-500/30 text-emerald-300">
+                    <i class="fa-solid fa-triangle-exclamation text-yellow-400 mr-1"></i>
+                    Nivel de pureza requerido: 99.9999999% (9N)
+                </div>
+            </div>
+
+            <!-- Selector de pasos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                <button onclick="selectStep(0)" id="step-btn-0" class="step-btn active p-4 rounded-xl border text-left transition cursor-pointer bg-yellow-500/20 border-yellow-400 text-white">
+                    <div class="text-xs font-mono text-yellow-400 mb-1">PASO 01</div>
+                    <div class="font-bold text-sm sm:text-base">Arena de Playa</div>
+                </button>
+                <button onclick="selectStep(1)" id="step-btn-1" class="step-btn p-4 rounded-xl border border-white/10 bg-black/40 text-gray-400 hover:text-white text-left transition cursor-pointer">
+                    <div class="text-xs font-mono text-emerald-400 mb-1">PASO 02</div>
+                    <div class="font-bold text-sm sm:text-base">Lingote Czochralski</div>
+                </button>
+                <button onclick="selectStep(2)" id="step-btn-2" class="step-btn p-4 rounded-xl border border-white/10 bg-black/40 text-gray-400 hover:text-white text-left transition cursor-pointer">
+                    <div class="text-xs font-mono text-red-400 mb-1">PASO 03</div>
+                    <div class="font-bold text-sm sm:text-base">Rebanar Obleas</div>
+                </button>
+                <button onclick="selectStep(3)" id="step-btn-3" class="step-btn p-4 rounded-xl border border-white/10 bg-black/40 text-gray-400 hover:text-white text-left transition cursor-pointer">
+                    <div class="text-xs font-mono text-cyan-400 mb-1">PASO 04</div>
+                    <div class="font-bold text-sm sm:text-base">Litografía EUV</div>
+                </button>
+            </div>
+
+            <!-- Contenedor dinámico del paso seleccionado -->
+            <div id="step-content" class="bg-black/50 rounded-2xl p-6 sm:p-8 border border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- Se rellena dinámicamente con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: MINIJUEGO INTERACTIVO "DECORA LA OBLEA NAVIDEÑA" -->
+    <section id="taller" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-300 font-mono text-xs border border-yellow-500/40">SIMULADOR DE LITOGRAFÍA FESTIVA</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Decora la Oblea de Silicio (Wafer)</h2>
+            <p class="text-gray-300 max-w-2xl mx-auto mt-2 text-sm sm:text-base">
+                Papá Noel se ha quedado sin tarjetas gráficas. Haz clic en los sectores de la oblea de 300mm para grabar componentes navideños, aumentar los <strong class="text-yellow-400">TeraFLOPS Festivos</strong> y soportar el juicio de nuestro Elfo Ingeniero Jefe.
+            </p>
+        </div>
+
+        <div class="glass-pcb rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Panel de herramientas y estadísticas (Izquierda) -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Selector de componente a grabar -->
+                <div>
+                    <label class="block text-xs font-mono text-gray-400 uppercase mb-3">1. Elige tu componente fotolitográfico:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                        <button onclick="selectTool('transistor')" id="tool-transistor" class="tool-btn flex items-center justify-between p-3.5 rounded-xl border-2 border-emerald-400 bg-emerald-950/60 text-white cursor-pointer transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🎄</span>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Transistor Pino FinFET</div>
+                                    <div class="text-xs text-emerald-300 font-mono">+15 TFLOPS | +2W Calor</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono bg-emerald-500/20 px-2 py-1 rounded text-emerald-300">ACTIVO</span>
+                        </button>
+
+                        <button onclick="selectTool('led')" id="tool-led" class="tool-btn flex items-center justify-between p-3.5 rounded-xl border border-white/15 bg-black/40 text-gray-300 hover:border-red-400 cursor-pointer transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🔴</span>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Diodo LED Rudolph</div>
+                                    <div class="text-xs text-red-300 font-mono">+5 TFLOPS | +100% Brillo</div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectTool('cache')" id="tool-cache" class="tool-btn flex items-center justify-between p-3.5 rounded-xl border border-white/15 bg-black/40 text-gray-300 hover:border-yellow-400 cursor-pointer transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-2xl">🎁</span>
+                                <div class="text-left">
+                                    <div class="font-bold text-sm">Caché L3 de Turrón</div>
+                                    <div class="text-xs text-yellow-300 font-mono">+30 TFLOPS | +8W Calor</div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Medidores de rendimiento -->
+                <div class="bg-black/60 p-5 rounded-2xl border border-white/10 space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-gray-400">POTENCIA NAVIDEÑA:</span>
+                            <span id="score-tflops" class="text-yellow-400 font-bold">0 / 300 TFLOPS</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div id="bar-tflops" class="bg-gradient-to-r from-emerald-500 to-yellow-400 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-mono mb-1">
+                            <span class="text-gray-400">TEMPERATURA DEL SILICIO:</span>
+                            <span id="score-temp" class="text-cyan-400 font-bold">22 °C (Fresco)</span>
+                        </div>
+                        <div class="w-full bg-gray-800 rounded-full h-3 overflow-hidden">
+                            <div id="bar-temp" class="bg-gradient-to-r from-cyan-500 via-yellow-500 to-red-600 h-3 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja de comentarios sarcásticos del Elfo -->
+                <div class="p-4 rounded-xl bg-red-950/40 border border-red-500/40 relative">
+                    <div class="flex items-start space-x-3">
+                        <div class="text-2xl">🧝‍♂️</div>
+                        <div>
+                            <div class="text-xs font-mono font-bold text-red-400 uppercase">Supervisor de Sala Blanca:</div>
+                            <p id="elf-comment" class="text-sm text-gray-200 italic mt-1">
+                                "Esa oblea está más vacía que la bandeja de polvorones el 7 de enero. Haz clic en las celdas para empezar a grabar."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex gap-3">
+                    <button onclick="autoFillWafer()" class="flex-1 py-3 px-4 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-black font-bold text-xs font-mono transition cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AUTOCOMPLETAR
+                    </button>
+                    <button onclick="resetWafer()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs font-mono transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> LIMPIAR OBLEA
+                    </button>
+                </div>
+            </div>
+
+            <!-- La Oblea de Silicio Interactiva (Derecha) -->
+            <div class="lg:col-span-7 flex flex-col items-center justify-center">
+                <div class="silicon-wafer w-72 h-72 sm:w-96 sm:h-96 rounded-full p-6 sm:p-8 flex items-center justify-center">
+                    <!-- Cuadrícula de Dies (Chips) dentro de la oblea -->
+                    <div id="wafer-grid" class="grid grid-cols-5 gap-1.5 sm:gap-2 w-full h-full">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+                <p class="text-xs font-mono text-gray-400 mt-4 text-center">
+                    Oblea Monocristalina 300mm • Haz clic en cada celda (Die) para litografiar
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: CARTA A PAPÁ NOEL GEEK & VILLANCICO BINARIO -->
+    <section id="regalos" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Tabla de Regalos -->
+            <div class="glass-pcb rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center space-x-3 mb-6">
+                    <i class="fa-solid fa-scroll text-yellow-400 text-2xl"></i>
+                    <h2 class="text-2xl font-extrabold text-white">Lista de Deseos de Silicio</h2>
+                </div>
+                <p class="text-sm text-gray-300 mb-6">
+                    Porque pedir calcetines es de sistemas operativos obsoletos. Esto es lo que deberías pedirle a Santa (aunque te traerá carbón... que al menos es carbono, otro elemento del grupo 14):
+                </p>
+
+                <div class="space-y-3">
+                    <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-white text-sm">Oblea de Silicio de 300mm (Sin grabar)</div>
+                            <div class="text-xs text-gray-400">Ideal como espejo de baño iridiscente o frisbee de lujo.</div>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">~150 €</span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-white text-sm">Jeringa de Pasta Térmica con Metal Líquido</div>
+                            <div class="text-xs text-gray-400">Para que tu CPU no alcance la temperatura de fusión del silicio.</div>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">~15 €</span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-white text-sm">Un Litro de Nitrógeno Líquido</div>
+                            <div class="text-xs text-gray-400">Para hacer overclocking en Nochebuena y congelar el champán.</div>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">~40 €</span>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-white text-sm">Escáner Litográfico ASML High-NA EUV</div>
+                            <div class="text-xs text-gray-400">Pesa 150 toneladas. Necesitarás un árbol de Navidad más grande.</div>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-red-500/20 text-red-300 border border-red-500/30">350M €</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Villancico Geek Interactivo -->
+            <div class="glass-pcb rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-music text-red-400 text-2xl"></i>
+                            <h2 class="text-2xl font-extrabold text-white">Villancico del Semiconductor</h2>
+                        </div>
+                        <button onclick="playJingle()" id="play-carol-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono text-xs font-bold transition flex items-center space-x-2 cursor-pointer shadow-lg">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>SINTETIZAR AUDIO</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-black/60 p-6 rounded-2xl border border-yellow-500/20 font-mono text-sm space-y-4 text-gray-200 leading-relaxed">
+                        <p class="text-yellow-400 font-bold">// Melodía: "Noche de Paz" (Compilado sin errores)</p>
+                        <p>
+                            Noche de paz, noche de <span class="text-emerald-400">Si</span>,<br>
+                            todo duerme en <span class="text-cyan-400">stand-by</span>.<br>
+                            Solo brillan los <span class="text-red-400">LEDs</span> del router,<br>
+                            conmutando a cinco gigahercios...
+                        </p>
+                        <p>
+                            Duerme en paz, <span class="text-yellow-400">transistor</span>,<br>
+                            sin hacer <span class="text-red-400">thermal throttling</span> hoy.<br>
+                            Que mañana en los <span class="text-emerald-400">nanómetros</span>,<br>
+                            el silicio nos volverá a unir.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-gray-400">
+                    <span>SINTETIZADOR WEB AUDIO API (8-BIT)</span>
+                    <span id="audio-status" class="text-emerald-400">LISTO PARA COMPILAR</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-yellow-500/20 bg-black/80 py-10 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex justify-center space-x-4 mb-4 text-yellow-400 text-xl">
+                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-tree text-emerald-500"></i>
+                <i class="fa-solid fa-candy-cane text-red-500"></i>
+            </div>
+            <p class="font-mono text-sm text-gray-300">
+                Hecho con 100% Silicio dopado, café recalentado y cero espíritu navideño tradicional.
+            </p>
+            <p class="font-mono text-xs text-gray-500 mt-2">
+                Ningún electrón fue maltratado durante el renderizado de esta página. ¡Felices Fiestas!
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERACTIVO -->
+    <script>
+        // ==========================================
+        // 1. GUIRNALDA DE LUCES LED EN LA CABECERA
+        // ==========================================
+        const garland = document.getElementById('led-garland');
+        const ledColors = ['bg-red-500 led-glow-red', 'bg-emerald-500 led-glow-green', 'bg-yellow-400 led-glow-gold'];
+        
+        for (let i = 0; i < 24; i++) {
+            const bulb = document.createElement('div');
+            const colorClass = ledColors[i % ledColors.length];
+            bulb.className = `w-2.5 h-2.5 rounded-full led-node ${colorClass}`;
+            bulb.style.animationDelay = `${(i * 0.15)}s`;
+            garland.appendChild(bulb);
+        }
+
+        let ledsActive = true;
+        function toggleRGB() {
+            ledsActive = !ledsActive;
+            const body = document.body;
+            const btnText = document.getElementById('led-btn-text');
+            const indicator = document.getElementById('led-indicator');
+
+            if (ledsActive) {
+                body.classList.remove('leds-off');
+                btnText.textContent = 'APAGAR LUCES PCB';
+                indicator.className = 'w-2.5 h-2.5 rounded-full bg-red-500 led-glow-red';
+            } else {
+                body.classList.add('leds-off');
+                btnText.textContent = 'ENCENDER LUCES PCB';
+                indicator.className = 'w-2.5 h-2.5 rounded-full bg-gray-600';
+            }
+        }
+
+        // ==========================================
+        // 2. NIEVE BINARIA Y CRISTALES DE SILICIO (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const symbols = ['0', '1', 'Si', '❄', '✦'];
+        const colors = ['rgba(234, 179, 8, 0.35)', 'rgba(16, 185, 129, 0.35)', 'rgba(255, 255, 255, 0.25)', 'rgba(239, 68, 68, 0.3)'];
+
+        for (let i = 0; i < 65; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 11 + 9,
+                speedY: Math.random() * 1.2 + 0.4,
+                speedX: (Math.random() - 0.5) * 0.5,
+                symbol: symbols[Math.floor(Math.random() * symbols.length)],
+                color: colors[Math.floor(Math.random() * colors.length)]
+            });
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.font = `bold ${p.size}px "JetBrains Mono", monospace`;
+                ctx.fillStyle = p.color;
+                ctx.fillText(p.symbol, p.x, p.y);
+
+                p.y += p.speedY;
+                p.x += p.speedX;
+
+                if (p.y > canvas.height) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x > canvas.width) p.x = 0;
+                if (p.x < 0) p.x = canvas.width;
+            });
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        // ==========================================
+        // 3. RECETA INTERACTIVA DE FABRICACIÓN
+        // ==========================================
+        const stepsData = [
+            {
+                badge: "INGREDIENTE BASE • CUARCITA (SiO₂)",
+                title: "1. Robar arena de la playa (con estilo)",
+                desc: "Todo empieza con arena rica en cuarzo. La metemos en un horno de arco eléctrico con carbono a 2.000 °C. El carbono se lleva el oxígeno (en forma de CO₂, perdón Greta) y nos deja silicio metalúrgico al 98%. Todavía demasiado sucio para tu móvil.",
+                sarcasm: "Nota del Chef: No intentes hacer esto en el microondas de tu casa con arena del gato.",
+                icon: "fa-hourglass-half",
+                color: "text-yellow-400"
+            },
+            {
+                badge: "MÉTODO CZOCHRALSKI • 1.414 °C",
+                title: "2. El 'Turrón' Monocristalino",
+                desc: "Fundimos el silicio ultra-puro en un crisol y metemos una semilla cristalina que gira lentamente mientras tiramos hacia arriba. El resultado es un cilindro gigante y perfecto de silicio monocristalino (boule) que pesa cientos de kilos.",
+                sarcasm: "Nota del Chef: Es como hacer algodón de azúcar, pero si te cae una gota te atraviesa el zapato y el suelo.",
+                icon: "fa-icicles",
+                color: "text-emerald-400"
+            },
+            {
+                badge: "CORTE CON HILO DE DIAMANTE",
+                title: "3. Cortar en lonchas como jamón ibérico",
+                desc: "Usamos sierras de hilo recubiertas de diamante para cortar el lingote en discos finísimos de menos de un milímetro de grosor: las famosas obleas (wafers). Luego se pulen hasta quedar más lisas que la calva de tu cuñado.",
+                sarcasm: "Nota del Chef: Un solo grano de polvo aquí arruina todo el lote. Por eso los elfos llevan trajes de astronauta.",
+                icon: "fa-compact-disc",
+                color: "text-red-400"
+            },
+            {
+                badge: "FOTOLITOGRAFÍA EXTREMA (EUV)",
+                title: "4. Tatuar con láser ultravioleta",
+                desc: "Disparamos luz ultravioleta extrema (13.5 nm) sobre la oblea cubierta de resina fotosensible para dibujar miles de millones de transistores. Luego bañamos en ácidos y depositamos cobre. ¡Tachán! Ya tienes cerebro para tu regalo.",
+                sarcasm: "Nota del Chef: Es básicamente revelar fotos analógicas, pero cada máquina cuesta más que un avión de combate.",
+                icon: "fa-wand-magic-sparkles",
+                color: "text-cyan-400"
+            }
+        ];
+
+        function selectStep(index) {
+            // Actualizar botones
+            document.querySelectorAll('.step-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = 'step-btn active p-4 rounded-xl border text-left transition cursor-pointer bg-yellow-500/20 border-yellow-400 text-white shadow-lg';
+                } else {
+                    btn.className = 'step-btn p-4 rounded-xl border border-white/10 bg-black/40 text-gray-400 hover:text-white text-left transition cursor-pointer';
+                }
+            });
+
+            // Renderizar contenido
+            const step = stepsData[index];
+            const container = document.getElementById('step-content');
+            container.innerHTML = `
+                <div class="md:col-span-4 flex justify-center">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-gradient-to-br from-emerald-950 to-black border border-yellow-500/40 flex items-center justify-center shadow-2xl">
+                        <i class="fa-solid ${step.icon} ${step.color} text-5xl sm:text-6xl"></i>
+                    </div>
+                </div>
+                <div class="md:col-span-8 space-y-4">
+                    <div class="text-xs font-mono font-bold ${step.color}">${step.badge}</div>
+                    <h3 class="text-2xl font-extrabold text-white">${step.title}</h3>
+                    <p class="text-gray-300 leading-relaxed text-sm sm:text-base">${step.desc}</p>
+                    <div class="p-3.5 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-xs font-mono text-yellow-200">
+                        <i class="fa-solid fa-comment-dots mr-1.5 text-yellow-400"></i>${step.sarcasm}
+                    </div>
+                </div>
+            `;
+        }
+        // Inicializar paso 0
+        selectStep(0);
+
+        // ==========================================
+        // 4. MINIJUEGO: DECORA LA OBLEA DE SILICIO
+        // ==========================================
+        let currentTool = 'transistor';
+        // Matriz de 5x5 donde las esquinas extremas se ocultan para simular círculo
+        const validCells = [
+            false, true, true, true, false,
+            true,  true, true, true, true,
+            true,  true, true, true, true,
+            true,  true, true, true, true,
+            false, true, true, true, false
+        ];
+        let waferState = new Array(25).fill(null);
+
+        const toolsConfig = {
+            transistor: { icon: '🎄', tflops: 15, heat: 3, bg: 'bg-emerald-600/80 border-emerald-300' },
+            led: { icon: '🔴', tflops: 5, heat: 1, bg: 'bg-red-600/80 border-red-300' },
+            cache: { icon: '🎁', tflops: 30, heat: 8, bg: 'bg-yellow-500/80 border-yellow-200' }
+        };
+
+        function selectTool(tool) {
+            currentTool = tool;
+            document.querySelectorAll('.tool-btn').forEach(btn => {
+                btn.classList.remove('border-2', 'border-emerald-400', 'border-red-400', 'border-yellow-400', 'bg-emerald-950/60', 'bg-red-950/60', 'bg-yellow-950/60');
+                btn.classList.add('border', 'border-white/15', 'bg-black/40');
+            });
+
+            const activeBtn = document.getElementById(`tool-${tool}`);
+            activeBtn.classList.remove('border', 'border-white/15', 'bg-black/40');
+            if (tool === 'transistor') activeBtn.classList.add('border-2', 'border-emerald-400', 'bg-emerald-950/60');
+            if (tool === 'led') activeBtn.classList.add('border-2', 'border-red-400', 'bg-red-950/60');
+            if (tool === 'cache') activeBtn.classList.add('border-2', 'border-yellow-400', 'bg-yellow-950/60');
+        }
+
+        function renderWafer() {
+            const grid = document.getElementById('wafer-grid');
+            grid.innerHTML = '';
+
+            validCells.forEach((isValid, idx) => {
+                const cell = document.createElement('div');
+                if (!isValid) {
+                    cell.className = 'opacity-0 pointer-events-none';
+                } else {
+                    const placed = waferState[idx];
+                    if (placed) {
+                        const cfg = toolsConfig[placed];
+                        cell.className = `rounded-md border ${cfg.bg} flex items-center justify-center text-base sm:text-xl cursor-pointer transition transform hover:scale-105 shadow-md`;
+                        cell.textContent = cfg.icon;
+                    } else {
+                        cell.className = 'rounded-md border border-cyan-400/30 bg-slate-900/70 hover:bg-cyan-500/20 flex items-center justify-center text-[10px] font-mono text-cyan-400/50 cursor-pointer transition';
+                        cell.textContent = '+';
+                    }
+                    cell.onclick = () => toggleCell(idx);
+                }
+                grid.appendChild(cell);
+            });
+
+            updateStats();
+        }
+
+        function toggleCell(idx) {
+            if (waferState[idx] === currentTool) {
+                waferState[idx] = null; // Quitar si es el mismo
+            } else {
+                waferState[idx] = currentTool; // Colocar o reemplazar
+            }
+            renderWafer();
+        }
+
+        function updateStats() {
+            let totalTflops = 0;
+            let totalHeat = 22; // Temperatura ambiente
+
+            waferState.forEach(item => {
+                if (item) {
+                    totalTflops += toolsConfig[item].tflops;
+                    totalHeat += toolsConfig[item].heat;
+                }
+            });
+
+            // Actualizar barras
+            const tflopsPct = Math.min((totalTflops / 300) * 100, 100);
+            document.getElementById('score-tflops').textContent = `${totalTflops} / 300 TFLOPS`;
+            document.getElementById('bar-tflops').style.width = `${tflopsPct}%`;
+
+            const tempPct = Math.min(((totalHeat - 20) / 140) * 100, 100);
+            let tempLabel = `${totalHeat} °C (Fresco)`;
+            if (totalHeat > 75) tempLabel = `${totalHeat} °C (Calentito)`;
+            if (totalHeat > 110) tempLabel = `${totalHeat} °C (¡ALERTA FUSIÓN!)`;
+            
+            document.getElementById('score-temp').textContent = tempLabel;
+            document.getElementById('bar-temp').style.width = `${tempPct}%`;
+
+            // Comentario sarcástico del Elfo
+            const commentEl = document.getElementById('elf-comment');
+            const count = waferState.filter(Boolean).length;
+
+            if (count === 0) {
+                commentEl.textContent = '"Esa oblea está más vacía que la bandeja de polvorones el 7 de enero. Haz clic en las celdas para empezar a grabar."';
+            } else if (totalHeat > 125) {
+                commentEl.textContent = '"¡ENHORABUENA! Has creado una tostadora de 300mm. Papá Noel podrá asar castañas encima, pero no correrá ni el Buscaminas."';
+            } else if (totalTflops >= 300) {
+                commentEl.textContent = '"¡Brutal! Con esta potencia de cálculo ya podemos simular cuántas veces dirá tu cuñado \'esto con el silicio de antes no pasaba\'."';
+            } else if (waferState.filter(x => x === 'led').length > 8) {
+                commentEl.textContent = '"¿Es un procesador o una discoteca de pueblo? Mucho LED rojo y poca potencia de cálculo, típico regalo baratero."';
+            } else {
+                commentEl.textContent = `"Llevas ${count} sectores litografiados. Sigue así y quizá consigas renderizar un reno en 4K antes de Año Nuevo."`;
+            }
+        }
+
+        function autoFillWafer() {
+            const keys = ['transistor', 'led', 'cache'];
+            validCells.forEach((isValid, idx) => {
+                if (isValid) {
+                    waferState[idx] = keys[Math.floor(Math.random() * keys.length)];
+                }
+            });
+            renderWafer();
+        }
+
+        function resetWafer() {
+            waferState = new Array(25).fill(null);
+            renderWafer();
+        }
+
+        // Inicializar oblea
+        renderWafer();
+
+        // ==========================================
+        // 5. SINTETIZADOR DE VILLANCICO 8-BIT (WEB AUDIO API)
+        // ==========================================
+        let isPlaying = false;
+        function playJingle() {
+            if (isPlaying) return;
+            isPlaying = true;
+            const statusEl = document.getElementById('audio-status');
+            statusEl.textContent = 'EJECUTANDO ONDAS CUADRADAS...';
+            statusEl.className = 'text-yellow-400 animate-pulse';
+
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioCtx();
+
+                // Notas iniciales de "Noche de Paz" (Frecuencias en Hz)
+                const notes = [
+                    { freq: 392.00, dur: 0.45 }, // Sol
+                    { freq: 440.00, dur: 0.15 }, // La
+                    { freq: 392.00, dur: 0.30 }, // Sol
+                    { freq: 329.63, dur: 0.70 }, // Mi
+                    { freq: 392.00, dur: 0.45 }, // Sol
+                    { freq: 440.00, dur: 0.15 }, // La
+                    { freq: 392.00, dur: 0.30 }, // Sol
+                    { freq: 329.63, dur: 0.70 }, // Mi
+                    { freq: 587.33, dur: 0.50 }, // Re5
+                    { freq: 587.33, dur: 0.25 }, // Re5
+                    { freq: 493.88, dur: 0.75 }, // Si
+                    { freq: 523.25, dur: 0.50 }, // Do5
+                    { freq: 523.25, dur: 0.25 }, // Do5
+                    { freq: 392.00, dur: 0.80 }  // Sol
+                ];
+
+                let currentTime = audioCtx.currentTime;
+
+                notes.forEach(note => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    
+                    osc.type = 'square'; // Sonido retro chip
+                    osc.frequency.setValueAtTime(note.freq, currentTime);
+
+                    gain.gain.setValueAtTime(0.08, currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, currentTime + note.dur);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(currentTime);
+                    osc.stop(currentTime + note.dur);
+
+                    currentTime += note.dur + 0.05;
+                });
+
+                setTimeout(() => {
+                    isPlaying = false;
+                    statusEl.textContent = 'COMPILACIÓN FINALIZADA';
+                    statusEl.className = 'text-emerald-400';
+                }, (currentTime - audioCtx.currentTime) * 1000);
+
+            } catch (e) {
+                isPlaying = false;
+                statusEl.textContent = 'ERROR DE HARDWARE DE AUDIO';
+            }
+        }
+    </script>
+</body>
+</html>
